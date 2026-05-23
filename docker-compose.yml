@@ -1,0 +1,23 @@
+version: '3.8'
+
+services:
+
+  postgres_db:
+    image: postgres:15-alpine
+    container_name: crypto_postgres
+    environment:
+      POSTGRES_USER: postgres
+      POSTGRES_PASSWORD: 1234
+      POSTGRES_DB: crypto_db
+    ports:
+      - "5433:5432" # lokaldeki 5433 portunu,, konteynerdaki 5432 bağladın
+    volumes:
+      - postgres_data:/var/lib/postgresql/data
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U postgres -d crypto_db"]
+      interval: 5s
+      timeout: 5s
+      retries: 5
+
+volumes:
+  postgres_data:

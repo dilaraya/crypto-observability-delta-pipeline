@@ -1,0 +1,14 @@
+# virtual environment
+venv/
+.venv/
+
+# local data lake (no data in git)
+data_lake/
+
+# python cache
+__pycache__/
+*.pyc
+
+# IDE configs
+.vscode/
+.idea/
